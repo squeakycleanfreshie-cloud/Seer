@@ -15,18 +15,16 @@ image living_room = Transform("images/living_room.png", xysize=(1920, 1080))
 image school = Transform("images/school.png", xysize=(1920, 1080))
 image fortune_room = Transform("images/fortune_room.png", xysize=(1920, 1080))
 
-
 # makes chars smaller
 transform half:
     zoom 0.5
 
-# position + size, eases between sizes
 transform char(x, z):
     xalign x
     yalign 1.0
     ease 0.15 zoom z
 
-# makes whoever is talking bigger (-1 = loads before the characters)
+# talking bigger 
 init -1 python:
     def focus(event, tag=None, **kwargs):
         if event != "begin":
@@ -147,6 +145,7 @@ label start:
     "in the new dawn, their are so many different rules. Its confusing."
     "You arrive at work."
     scene fortune_room with fade
+    show man1 at center
     "ugh, the goverment redid my office."
     "It looks like one of those tacky fortune telling booths."
     "jeez, the people are going to love this."
@@ -155,9 +154,42 @@ label start:
     "and honestly, the whole system is just weird."
     "only people with money get to see them."
     "one session is around $500 Credits."
-
+    "but, you know they are getting insight into the future."
+    "the kind of people who come and get a reading is different. Sometimes its buisnessmen looking for a new job. Sometimes its widows looking to talk to their loved ones."
+    "But you strong beleive the great dawn has made the world better. It removed peoples insicurites, and prooved the afterlife. "
+    "People aren't afraid to die anymore. So they enjoy life more"
+    "The day passes, but your really tired."
+    "You go straight home."
+    "When you arrive, you realise that you forgot to pick up Otis,"
+    l "Damn!"
+    "You hope back in the car and rush to his school."
+    scene school
+    show man1 at left
+    "You run up the steps, as the same teacher from before is talking to him."
+    show boy1 at center
+    show man2 at right
+    l "Otis! I'm so sorry, I forgot! I had a really busy day!"
+    o "It's okay dad."
+    l "Thankyou. Also, thankyou, what was your name?"
+    k "Kai. I'm the schools principal. Can I have a word with you?"
+    l "Sure."
+    "You tell otis to go play in the grass."
+    hide boy1
+    l "How did otis go today?"
+    k "He did good. We definitley think he is a mistic."
+    l "Great!"
+    k "We just had some...issues."
+    l "by that you mean.."
+    k "He isn't getting along with the other students, and he doesn't really want to be here.."
+    l "oh. thats not good."
+    l "I'm sure he will settle in. This is a big school, and its very different from his old school."
+    k "yes. thankyou so much Louis."
+    k "Are you a mystic yourself?"
+    l "Yes, I am."
     return
 
+
+# ai slop
 init python:
     import pygame
 
