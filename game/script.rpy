@@ -1,7 +1,7 @@
 ﻿# characters
 define i = Character("Ivy")
 define r = Character("Rose")
-define k = Character("Kai")
+define k = Character("Kai", callback=focus, cb_tag="man2")
 define o = Character("Otis", callback=focus, cb_tag="boy1")
 define a = Character("Amber", callback=focus, cb_tag="woman1")
 define e = Character("Ellie")
@@ -12,6 +12,8 @@ define narrator = Character(None, callback=focus, cb_tag=None)
 image bg black = "#000000"
 image day1 = Transform("images/day1.png", xysize=(1920, 1080))
 image living_room = Transform("images/living_room.png", xysize=(1920, 1080))
+image school = Transform("images/school.png", xysize=(1920, 1080))
+image fortune_room = Transform("images/fortune_room.png", xysize=(1920, 1080))
 
 
 # makes chars smaller
@@ -91,5 +93,55 @@ label start:
     "being a seer parent is hard. when the family finds out, everyone will come rushing to otis to get advice. He is only 8!"
     "imagine all the pressure on him. And we don't even know for {i}sure{/i} if he is a seer."
     "just because I'm one doesn't mean he is too."
-    "you drop him off, and your not"
+    scene school with fade
+    show boy1 at left
+    show man1 at right
+    "you arrive at his new school, and walk up the big, new steps."
+    "when you arrive at the door, somebody stops you."
+    show man2 at left, half
+    l "hello!"
+    k "students only, please."
+    l "please? It is his first day. And I'm a mystic too?"
+    k "sorry. Only students are allowed into the school. Its for their safety."
+    "You quickly understand what he is hinting at. In the new dawn, when the AI bubble popped, religions were disproved."
+    "Now their are people who can't accept the truth. They turn to violence. Most areas are dangerous."
+    l "fine."
+    l "bye otis!"
+    o "dad..I don't want to go in."
+    menu:
+        "be encouraging":
+            l "come on otis! you can do this. Your about to have one of the coolest jobs in the whole world."
+            l "your going to be able to tell the future. your going to be able to tell people how to get the most out of your life. your going to be able to talk to the dead!"
+            l "just like your dad!"
+            l "And without this school, your not going to be able to control your powers."
+            l "Do you think you can do this?"
+            o "Yes!"
+            l "now go try your best!"
+            "Otis runs in."
+            o "bye dad!"
+            l "byee!"
+        "be strict":
+            l "go in their otis. you have to do this. this is your new life."
+            o "I don't want to!"
+            l "i'm not listening."
+            o "NO!"
+            l "Yes."
+            "You slowly walk away, and the man helps otis get into the school. He looks like he is crying."
+    "time to go to work."
+    hide man2
+    hide boy1
+    "you get in the car and drive to the seer center."
+    "being a seer is demanding. the pay might be good, and you get to become one of the most respected members of socciety."
+    "but everyone wants to be you. but nobody can."
+    "and if you try to be a seer, but fake it, you get the death penalty."
+    "thats how important they are in socciety."
+    "and if you are caught a seer, but not using your powers for good, thats lifetime inprisonment, but you still have to work."
+    "in the new dawn, their are so many different rules. Its confusing."
+    "You arrive at work."
+    scene fortune_room
+    "ugh, the goverment redid my office."
+    "It looks like one of those tacky fortune telling booths."
+    "jeez, the people are going to love this."
+    "you sit down, and get through all of your sessions."
+
     return
