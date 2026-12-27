@@ -31,7 +31,7 @@ init -1 python:
     def focus(event, tag=None, **kwargs):
         if event != "begin":
             return
-        for name, x in (("boy1", 0.5), ("man1", 1.0), ("woman1", 0.0)):
+        for name, x in (("boy1", 0.5), ("man1", 1.0), ("woman1", 0.0), ("man2", 0.0)):
             if renpy.showing(name):
                 renpy.show(name, at_list=[char(x, 0.56 if name == tag else 0.5)])
 
@@ -42,7 +42,7 @@ label start:
     $ preferences.set_mute("sfx", False)
     $ preferences.set_volume("music", 1.0)
     $ preferences.set_volume("sfx", 1.0)
-    scene day
+    scene day1
     i "There wasn't really a day the bubble popped"
     i "It just slowly crept up, like a kid sneaking up on someone, about to scare them"
     i "Everyone was talking about it before it happened, kind of like it was a joke."
@@ -59,13 +59,19 @@ label start:
     centered "{cps=12}Made in one week{/cps}"
     centered "{cps=12}83%% of the way to an ipad.{/cps}"
     centered "{cps=4}{size=200}Seer{/size}{/cps}"
+    centered "The following brodcast has been changed to protect the privacy of individuals"
+    centered "It has been adapted into english, including names, currencies and other details."
+    centered "By playing this game, you agree to Sydnicate Corporation's Non Disclosure Agreement"
+    window hide
+    call screen nda_sign
+
     scene living_room with fade
-    show boy1 at center, half
-    show man1 at right, half
-    show woman1 at left, half
+    show boy1 at char(0.5, 0.5)
+    show man1 at char(1.0, 0.5)
+    show woman1 at char(0.0, 0.5)
     l "The day you where born was the best day of my life, Otis."
     a "Not for me!"
-    "Rose says this jokingly, knowing that louis is true."
+    "Amber says this jokingly, knowing that louis is true."
     o "Tell me about it!"
     a"Okay, Okay."
     a "You were born on a tuesday night."
@@ -93,12 +99,13 @@ label start:
     "being a seer parent is hard. when the family finds out, everyone will come rushing to otis to get advice. He is only 8!"
     "imagine all the pressure on him. And we don't even know for {i}sure{/i} if he is a seer."
     "just because I'm one doesn't mean he is too."
+
     scene school with fade
-    show boy1 at left
-    show man1 at right
+    show boy1 at char(0.5, 0.5)
+    show man1 at char(1.0, 0.5)
     "you arrive at his new school, and walk up the big, new steps."
     "when you arrive at the door, somebody stops you."
-    show man2 at left, half
+    show man2 at char(0.0, 0.5)
     l "hello!"
     k "students only, please."
     l "please? It is his first day. And I'm a mystic too?"
@@ -130,6 +137,7 @@ label start:
     "time to go to work."
     hide man2
     hide boy1
+
     "you get in the car and drive to the seer center."
     "being a seer is demanding. the pay might be good, and you get to become one of the most respected members of socciety."
     "but everyone wants to be you. but nobody can."
@@ -138,10 +146,83 @@ label start:
     "and if you are caught a seer, but not using your powers for good, thats lifetime inprisonment, but you still have to work."
     "in the new dawn, their are so many different rules. Its confusing."
     "You arrive at work."
-    scene fortune_room
+    scene fortune_room with fade
     "ugh, the goverment redid my office."
     "It looks like one of those tacky fortune telling booths."
     "jeez, the people are going to love this."
     "you sit down, and get through all of your sessions."
+    "seeing a seer is expensive."
+    "and honestly, the whole system is just weird."
+    "only people with money get to see them."
+    "one session is around $500 Credits."
 
     return
+
+init python:
+    import pygame
+
+    class SignaturePad(renpy.Displayable):
+        def __init__(self, width=900, height=300, **kwargs):
+            super(SignaturePad, self).__init__(**kwargs)
+            self.width = width
+            self.height = height
+            self.strokes = []
+            self.drawing = False
+
+        def render(self, width, height, st, at):
+            r = renpy.Render(self.width, self.height)
+            c = r.canvas()
+            c.rect("#ffffff", (0, 0, self.width, self.height))
+            c.line("#999999", (40, self.height - 60), (self.width - 40, self.height - 60), 2)
+            for stroke in self.strokes:
+                if len(stroke) > 1:
+                    c.lines("#111111", False, stroke, 4)
+            return r
+
+        def event(self, ev, x, y, st):
+            inside = 0 <= x < self.width and 0 <= y < self.height
+
+            if ev.type == pygame.MOUSEBUTTONDOWN and ev.button == 1 and inside:
+                self.drawing = True
+                self.strokes.append([(x, y)])
+                raise renpy.IgnoreEvent()
+
+            if ev.type == pygame.MOUSEMOTION and self.drawing and inside:
+                self.strokes[-1].append((x, y))
+                renpy.redraw(self, 0)
+                raise renpy.IgnoreEvent()
+
+            if ev.type == pygame.MOUSEBUTTONUP and ev.button == 1 and self.drawing:
+                self.drawing = False
+                renpy.restart_interaction()
+                raise renpy.IgnoreEvent()
+
+        def clear(self):
+            self.strokes = []
+            self.drawing = False
+            renpy.redraw(self, 0)
+
+        def signed(self):
+            return sum(len(s) for s in self.strokes) > 15
+
+
+screen nda_sign():
+    modal True
+    default pad = SignaturePad()
+
+    add "#000000"
+
+    vbox:
+        align (0.5, 0.5)
+        spacing 30
+
+        text "SYDNICATE CORPORATION\nNon Disclosure Agreement" xalign 0.5 text_align 0.5 size 50
+        text "Sign below to continue." xalign 0.5
+
+        add pad xalign 0.5
+
+        hbox:
+            xalign 0.5
+            spacing 80
+            textbutton "Clear" action Function(pad.clear)
+            textbutton "Sign" action Return(True) sensitive pad.signed()
