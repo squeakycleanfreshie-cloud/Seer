@@ -205,13 +205,30 @@ label start:
             l "This is pretty unproffesional.."
             k "Sorry for disturbing you, sir."
             l "Thankyou."
+    hide man2
     "You and otis drive home. Otis falls asleep in the car."
     scene home with fade
+    "When you get home, otis wakes up."
+    l "How was your first day?"
+    o "It was okay."
+    o "It was boring."
+    l "Why?"
+    o "Being a seer is boring. The whole job is boring. I hate it so much."
+    l "Don't say that. So many people would kill for your gift,"
+    o "Well I don't want it."
+    "You guess your going to have to deal with this for a while."
+    o "The school also gave me a sheet."
+    l "A what?"
+    o "A sheet!"
+    "You don't know what he is talking about, but you still check his bag."
+    "Inside is a sheet. It reads:"
+    "{i}Attention The Parents and Gaurdians of Otis Longshamp {/i}"    
     
     return
+# end of tha game
 
 
-# ai slop
+# ai slop, but its the siging screen
 init python:
     import pygame
 
@@ -280,3 +297,4 @@ screen nda_sign():
             spacing 80
             textbutton "Clear" action Function(pad.clear)
             textbutton "Sign" action Return(True) sensitive pad.signed()
+# yay end of AI slop
