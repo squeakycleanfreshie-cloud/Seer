@@ -1,0 +1,9 @@
+﻿I'm sorry, but errors were detected in your script. Please correct the
+errors listed below, and try again.
+
+
+File "game/script.rpy", line 39: Indentation mismatch.
+    $ preferences.set_mute("music", False)
+
+Ren'Py Version: Ren'Py 8.5.4.26072601+nightly
+Sun Dec 27 14:03:49 2026

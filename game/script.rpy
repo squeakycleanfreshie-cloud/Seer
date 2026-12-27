@@ -2,21 +2,44 @@
 define i = Character("Ivy")
 define r = Character("Rose")
 define k = Character("Kai")
-define o = Character("Otis")
-define a = Character("Amber")
+define o = Character("Otis", callback=focus, cb_tag="boy1")
+define a = Character("Amber", callback=focus, cb_tag="woman1")
 define e = Character("Ellie")
-define l = Character("Louis")
+define l = Character("Louis", callback=focus, cb_tag="man1")
+define narrator = Character(None, callback=focus, cb_tag=None)
 
 # backgrounds
 image bg black = "#000000"
 image day1 = Transform("images/day1.png", xysize=(1920, 1080))
+image living_room = Transform("images/living_room.png", xysize=(1920, 1080))
+
 
 # makes chars smaller
 transform half:
     zoom 0.5
 
+# position + size, eases between sizes
+transform char(x, z):
+    xalign x
+    yalign 1.0
+    ease 0.15 zoom z
+
+# makes whoever is talking bigger (-1 = loads before the characters)
+init -1 python:
+    def focus(event, tag=None, **kwargs):
+        if event != "begin":
+            return
+        for name, x in (("boy1", 0.5), ("man1", 1.0), ("woman1", 0.0)):
+            if renpy.showing(name):
+                renpy.show(name, at_list=[char(x, 0.56 if name == tag else 0.5)])
+
 # starts the gameing here
 label start:
+    $ Preference("all mute", "disable")()
+    $ preferences.set_mute("music", False)
+    $ preferences.set_mute("sfx", False)
+    $ preferences.set_volume("music", 1.0)
+    $ preferences.set_volume("sfx", 1.0)
     scene day
     i "There wasn't really a day the bubble popped"
     i "It just slowly crept up, like a kid sneaking up on someone, about to scare them"
@@ -27,11 +50,14 @@ label start:
     play sound "audio/gun.mp3"
     scene bg black with fade
     play music "audio/intro_music.mp3" noloop
-    centered "A loose change studios Game"
-    centered "By Remy Moreau"
-    centered "Inspired by the Scythe Series"
-    centered "For Hack Club's Terra"
-    scene day1 with fade
+    centered "{cps=12}A loose change studios Game{/cps}"
+    centered "{cps=12}By Remy Moreau{/cps}"
+    centered "{cps=12}Inspired by the Scythe Series{/cps}"
+    centered "{cps=12}For Hack Club's Terra{/cps}"
+    centered "{cps=12}Made in one week{/cps}"
+    centered "{cps=12}83%% of the way to an ipad.{/cps}"
+    centered "{cps=4}{size=200}Seer{/size}{/cps}"
+    scene living_room with fade
     show boy1 at center, half
     show man1 at right, half
     show woman1 at left, half

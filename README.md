@@ -26,7 +26,9 @@ The GUI pack is by:
 NO AI at all was used in the creation of the project
 
 ## Notes
-This game, I don't know how, but It was SO buggy to make. The images wouldn't scale to screen size and the sound effects I all had configured would never play! It was so Annoying
+This game, I don't know how, but It was SO buggy to make. The images wouldn't scale to screen size and the sound effects I all had configured would never play! It was so Annoying. 
+
+Play with audio on, so you can hear the music.
 
 ## Gallery
 More images Coming Soon

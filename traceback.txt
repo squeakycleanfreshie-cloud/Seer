@@ -1,0 +1,27 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "game/script.rpy", line 58, in script
+    centered "83% of the way to an ipad."
+TypeError: %o format: an integer is required, not TagQuotingDict
+
+-- Full Traceback ------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "game/script.rpy", line 58, in script
+    centered "83% of the way to an ipad."
+  File "renpy/ast.py", line 2935, in execute
+    Say.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "renpy/ast.py", line 994, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/exports/sayexports.py", line 118, in say
+    what = what % tag_quoting_dict
+           ~~~~~^~~~~~~~~~~~~~~~~~
+TypeError: %o format: an integer is required, not TagQuotingDict
+
+macOS-27.4-arm64-arm-64bit arm64
+Ren'Py 8.5.4.26072601+nightly
+Seer 1.0
+Sun Dec 27 14:06:22 2026
