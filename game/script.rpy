@@ -186,6 +186,28 @@ label start:
     k "yes. thankyou so much Louis."
     k "Are you a mystic yourself?"
     l "Yes, I am."
+    k "I was wondering wether you could do a quick on the spot reading?"
+    menu:
+        "Yes":
+            l "Sure! What would you like to know?"
+            k "My ex just broke up with me. I want to know how shes doing."
+            "To Much Information..."
+            l "Sure!"
+            l "Your ex is falling apart, realising she still loves you."
+            l "That is all I have."
+            "His face looks delighted"
+            k "Thankyou!"
+            l "bye.."
+        "No":
+            l "I'm sorry, I only do consultations in office."
+            l "And besides, don't you work in a school full of seers?"
+            k "Yes, but asking them would be unprofessional."
+            l "This is pretty unproffesional.."
+            k "Sorry for disturbing you, sir."
+            l "Thankyou."
+    "You and otis drive home. Otis falls asleep in the car."
+    scene home with fade
+    
     return
 
 
@@ -248,8 +270,8 @@ screen nda_sign():
         align (0.5, 0.5)
         spacing 30
 
-        text "SYDNICATE CORPORATION\nNon Disclosure Agreement" xalign 0.5 text_align 0.5 size 50
-        text "Sign below to continue." xalign 0.5
+        text "Non Disclosure Agreement" xalign 0.5 text_align 0.5 size 50
+        text "Sign below to start the game" xalign 0.5
 
         add pad xalign 0.5
 
