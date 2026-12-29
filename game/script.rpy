@@ -24,12 +24,15 @@ transform char(x, z):
     yalign 1.0
     ease 0.15 zoom z
 
+# where each char stands
+default char_x = {"boy1": 0.5, "man1": 1.0, "woman1": 0.0, "man2": 0.0}
+
 # talking bigger 
 init -1 python:
     def focus(event, tag=None, **kwargs):
         if event != "begin":
             return
-        for name, x in (("boy1", 0.5), ("man1", 1.0), ("woman1", 0.0), ("man2", 0.0)):
+        for name, x in char_x.items():
             if renpy.showing(name):
                 renpy.show(name, at_list=[char(x, 0.56 if name == tag else 0.5)])
 
@@ -145,7 +148,8 @@ label start:
     "in the new dawn, their are so many different rules. Its confusing."
     "You arrive at work."
     scene fortune_room with fade
-    show man1 at center
+    $ char_x["man1"] = 0.5
+    show man1 at char(0.5, 0.5)
     "ugh, the goverment redid my office."
     "It looks like one of those tacky fortune telling booths."
     "jeez, the people are going to love this."
@@ -164,10 +168,11 @@ label start:
     l "Damn!"
     "You hope back in the car and rush to his school."
     scene school
-    show man1 at left
+    $ char_x["man1"] = 1.0
+    show man1 at char(1.0, 0.5)
     "You run up the steps, as the same teacher from before is talking to him."
-    show boy1 at center
-    show man2 at right
+    show boy1 at char(0.5, 0.5)
+    show man2 at char(0.0, 0.5)
     l "Otis! I'm so sorry, I forgot! I had a really busy day!"
     o "It's okay dad."
     l "Thankyou. Also, thankyou, what was your name?"
@@ -207,7 +212,7 @@ label start:
             l "Thankyou."
     hide man2
     "You and otis drive home. Otis falls asleep in the car."
-    scene home with fade
+    scene living_room with fade
     "When you get home, otis wakes up."
     l "How was your first day?"
     o "It was okay."
